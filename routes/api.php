@@ -1,8 +1,8 @@
 <?php
 
-use Illuminate\Http\Request;
+use App\Http\Controllers\Api\BookController;
+use App\Http\Controllers\Api\GenreController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('ping', function () {
-    return response()->json(['message' => 'Pong!']);
-});
+Route::apiResource('genres', GenreController::class);
+Route::apiResource('books', BookController::class);

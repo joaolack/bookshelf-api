@@ -2,8 +2,8 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Book extends Model
@@ -19,7 +19,8 @@ class Book extends Model
         'rating',
     ];
 
-    public function genre(): BelongsTo{
+    public function genre(): BelongsTo
+    {
         return $this->belongsTo(Genre::class);
     }
 }
