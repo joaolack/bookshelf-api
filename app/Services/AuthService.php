@@ -41,4 +41,12 @@ class AuthService
     {
         return $user->createToken('api-token');
     }
+
+    public function logout(User $user): void{
+        $user->currentAccessToken()->delete();
+    }
+
+    public function logoutAll(User $user): void{
+        $user->tokens()->delete();
+    }
 }
